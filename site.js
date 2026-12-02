@@ -1,7 +1,6 @@
 // The journal list, oldest first. Add one line per new entry; the Journal dropdown on every page is built from it.
 const ENTRIES = [
   ['01', 'When up changes shape', 'journal/01-when-up-changes-shape.html'],
-  ['02', 'Receiving', 'journal/02-receiving.html'],
 ];
 
 (() => {
