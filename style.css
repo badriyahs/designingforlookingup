@@ -112,3 +112,13 @@ figcaption{font-size:13px;color:var(--soft);margin-top:8px}
 }
 
 .about::after{-webkit-mask-image:linear-gradient(transparent 45%,#000 100%);mask-image:linear-gradient(transparent 45%,#000 100%)}
+
+/* Journal dropdown in the top bar (built by site.js) */
+.bar .left{position:relative}
+.drop{position:absolute;top:100%;left:-12px;padding:12px 12px 14px;min-width:260px;background:var(--paper);
+  display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;transform:translateY(-4px);
+  transition:opacity .18s, transform .18s, visibility .18s}
+.bar .left:hover .drop,.bar .left:focus-within .drop,.bar .left.open .drop{opacity:1;visibility:visible;transform:none}
+.drop a{display:flex;gap:12px;padding:5px 0;white-space:nowrap}
+.drop .n{color:var(--soft);font-variant-numeric:tabular-nums}
+.drop a:hover span:last-child,.drop a[aria-current] span:last-child{font-style:italic}
