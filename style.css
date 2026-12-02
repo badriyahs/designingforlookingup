@@ -27,14 +27,16 @@ img{max-width:100%;display:block}
 /* top bar, as on CENTRALA: links left and right, name in the middle */
 .bar{position:fixed;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;
   align-items:center;padding:14px 22px;font-size:15px;font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
-  background:linear-gradient(var(--paper) 55%, transparent);}
+  background:var(--paper);}
 .bar .left{display:flex;gap:26px}
-.bar .right{display:flex;gap:26px;justify-content:flex-end}
+.bar .left{grid-column:1}
+.bar .right{display:flex;gap:26px;justify-content:flex-end;grid-column:3}
+.bar .name{grid-column:2}
 .bar .name{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-weight:700;text-transform:uppercase;font-size:15px;letter-spacing:-.005em;transition:opacity .4s}
 .bar a:hover,.bar a[aria-current]{font-style:italic}
 .home .bar{background:none}
 .home .bar .name{opacity:0}
-.home.scrolled .bar{background:linear-gradient(var(--paper) 55%, transparent)}
+.home.scrolled .bar{background:var(--paper)}
 .home.scrolled .bar .name{opacity:1}
 
 /* home: the name, CENTRALA style, above a fan of sky */
@@ -53,7 +55,7 @@ img{max-width:100%;display:block}
 /* journal list */
 .journal{background:var(--paper);color:var(--ink);padding:40px 22px 120px}
 .journal .wrap{max-width:1100px;margin:0 auto}
-.entries{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,300px));justify-content:center;gap:22px}
+.entries{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,300px);justify-content:center;gap:22px}
 .entries a{display:block}
 .entries .plate{aspect-ratio:3/4;background:linear-gradient(180deg,#fff 0%,var(--blue) 45%,var(--blue-deep) 100%);position:relative;overflow:hidden}
 .entries .plate img{width:100%;height:100%;object-fit:cover;
@@ -96,7 +98,7 @@ figcaption{font-size:13px;color:var(--soft);margin-top:8px}
   .bar{padding:12px 16px;font-size:14px}
   .bar .left,.bar .right{gap:16px}
   .bar .name{font-size:13px}
-  .entries{gap:16px}
+  .entries{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .entries .t{font-size:20px}
   .body{grid-template-columns:1fr;gap:0}
   .facts{position:static;order:2;margin-top:40px;border-top:1px solid var(--rule);padding-top:18px}
