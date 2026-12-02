@@ -13,8 +13,7 @@
 <body class="home">
 
 <nav class="bar">
-  <!-- "Journal" stays hidden until the first entry: then delete the word hidden here, on the section below, and in about.html -->
-  <div class="left"><a href="#journal" hidden>Journal</a></div>
+  <div class="left"><a href="#journal">Journal</a></div>
   <a class="name" href="./">Designing for Looking Up</a>
   <div class="right"><a href="about.html">About</a></div>
 </nav>
@@ -25,12 +24,12 @@
     <div class="fan">
       <!-- Sky video: "Clouds in Blue Sky" by Dmitry Marchenkov, Pexels (pexels.com/video/11868811), Pexels License, credit optional.
            Saved as media/sky.mp4 on 2026-12-02. -->
-      <video autoplay muted loop playsinline preload="auto" aria-hidden="true"
+      <video autoplay muted loop playsinline preload="auto" poster="media/sky-poster.jpg" aria-hidden="true"
         src="media/sky.mp4"></video>
     </div>
   </section>
 
-  <section class="journal" id="journal" hidden>
+  <section class="journal" id="journal">
     <div class="wrap">
       <!-- One <li> per entry, newest first. Copy _templates/entry.html into journal/ for a new one.
            A photo goes inside .plate as <img src="media/…" alt="…">; its top fades into the sky.
@@ -40,6 +39,14 @@
         </a></li>
       -->
       <ul class="entries">
+        <li><a href="journal/02-receiving.html">
+          <div class="plate"><img src="media/entry-02.jpg" alt=""></div>
+          <div class="meta"><span class="n">02</span><span class="t">Receiving</span></div>
+        </a></li>
+        <li><a href="journal/01-when-up-changes-shape.html">
+          <div class="plate"><img src="media/entry-01.jpg" alt=""></div>
+          <div class="meta"><span class="n">01</span><span class="t">When up changes shape</span></div>
+        </a></li>
       </ul>
     </div>
   </section>
