@@ -1,4 +1,5 @@
-// The journal list, oldest first. Add one line per new entry; the Journal dropdown on every page is built from it.
+// The journal list, oldest first. Add one line per new entry: the Journal dropdown on every page is built from it,
+// and clicking "Journal" opens the newest one.
 const ENTRIES = [
   ['01', 'When up changes shape', 'journal/01-when-up-changes-shape.html'],
 ];
@@ -8,6 +9,7 @@ const ENTRIES = [
   const left = document.querySelector('.bar .left');
   const link = left && left.querySelector('a');
   if (!link) return;
+  link.href = base + ENTRIES[ENTRIES.length - 1][2]; // "Journal" opens the newest entry
 
   const drop = document.createElement('div');
   drop.className = 'drop';

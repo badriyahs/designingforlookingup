@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="style.css?v=5">
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 </head>
 <body class="home">
 
 <nav class="bar">
-  <div class="left"><a href="#journal">Journal</a></div>
+  <div class="left"><a href="journal/01-when-up-changes-shape.html">Journal</a></div>
   <a class="name" href="./">Designing for Looking Up</a>
   <div class="right"><a href="about.html">About</a></div>
 </nav>
@@ -29,29 +29,7 @@
         src="media/sky.mp4"></video>
     </div>
   </section>
-
-  <section class="journal" id="journal">
-    <div class="wrap">
-      <!-- One <li> per entry, newest first. Copy _templates/entry.html into journal/ for a new one, and add a line for it in site.js (the Journal dropdown).
-           A photo goes inside .plate as <img src="media/…" alt="…">; its top fades into the sky.
-        <li><a href="journal/01-name.html">
-          <div class="plate"></div>
-          <div class="meta"><span class="n">01</span><span class="t">Title</span></div>
-        </a></li>
-      -->
-      <ul class="entries">
-        <li><a href="journal/01-when-up-changes-shape.html">
-          <div class="plate"><img src="media/entry-01.jpg" alt=""></div>
-          <div class="meta"><span class="n">01</span><span class="t">When up changes shape</span></div>
-        </a></li>
-      </ul>
-    </div>
-  </section>
 </main>
 
-<script>
-  const b=document.body, f=()=>b.classList.toggle('scrolled', scrollY > innerHeight*0.6);
-  addEventListener('scroll', f, {passive:true}); f();
-</script>
 </body>
 </html>
