@@ -1,0 +1,111 @@
+/* Designing for Looking Up — a journal */
+
+:root{
+  --paper:#ffffff;
+  --ink:#1d1f24;
+  --soft:#6b7280;
+  --rule:#e2e4e8;
+  --blue:#86a3bd;      /* the cover's dusty blue */
+  --blue-deep:#5d7c99;
+  --title:"Instrument Serif", "Times New Roman", serif;
+  --text:"Fraunces", Georgia, serif;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--text);font-size:18px;line-height:1.6;
+  font-variation-settings:"opsz" 14;}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* film grain on the blue only; white stays pure white */
+.journal,.about,figure .plate,.entries .plate{position:relative}
+.journal::after,.about::after,figure .plate::after,.entries .plate::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* top bar, as on CENTRALA: links left and right, name in the middle */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;padding:14px 22px;font-size:15px;font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  background:linear-gradient(var(--paper) 55%, transparent);}
+.bar .left{display:flex;gap:26px}
+.bar .right{display:flex;gap:26px;justify-content:flex-end}
+.bar .name{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-weight:700;text-transform:uppercase;font-size:15px;letter-spacing:-.005em;transition:opacity .4s}
+.bar a:hover,.bar a[aria-current]{font-style:italic}
+.home .bar{background:none}
+.home .bar .name{opacity:0}
+.home.scrolled .bar{background:linear-gradient(var(--paper) 55%, transparent)}
+.home.scrolled .bar .name{opacity:1}
+
+/* home: the name, CENTRALA style, above a fan of sky */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(28px,5vh,56px);padding:90px 22px 60px;background:var(--paper)}
+.hero h1{margin:0;font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-weight:700;
+  text-transform:uppercase;text-align:center;letter-spacing:-.01em;line-height:1;
+  font-size:clamp(20px, 2.6vw, 38px)}
+/* the fan: a 140-degree slice of a circle, point at the bottom (taken from the reference) */
+.fan{position:relative;width:min(88vw, 1000px, calc((100svh - 260px) * 1.879));aspect-ratio:1005.4 / 535;
+  background:linear-gradient(180deg,#5d93d6 0%,#8fb8e8 55%,#d6e6f6 100%);
+  -webkit-mask:var(--fan) center / 100% 100% no-repeat;mask:var(--fan) center / 100% 100% no-repeat;
+  --fan:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='97.3 195 1005.4 535' preserveAspectRatio='none'%3E%3Cpath d='M600 730 L97.3 547 A535 535 0 0 1 1102.7 547 Z'/%3E%3C/svg%3E")}
+.fan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* journal list */
+.journal{background:var(--blue-deep);color:#f6f4ef;padding:90px 22px 120px}
+.journal .wrap{max-width:1100px;margin:0 auto}
+.entries{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.entries a{display:block}
+.entries .plate{aspect-ratio:3/4;background:linear-gradient(180deg,#b7c7d6 0%,var(--blue) 55%,#4f6d8a 100%);position:relative;overflow:hidden}
+.entries .plate img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:linear-gradient(transparent 0, #000 22%);mask-image:linear-gradient(transparent 0, #000 22%)}
+.entries .meta{display:flex;gap:12px;align-items:baseline;margin-top:12px;font-size:16px}
+.entries .n{opacity:.7;font-variant-numeric:tabular-nums}
+.entries .t{font-family:var(--title);font-size:24px;line-height:1.15}
+.entries a:hover .t{font-style:italic}
+
+/* an entry, after CENTRALA's project pages */
+.entry{padding:110px 22px 0}
+.entry header{max-width:760px;margin:0 auto 70px;text-align:center}
+.entry h1{font-family:var(--title);font-weight:400;font-size:clamp(38px,5.4vw,64px);line-height:1.05;margin:0}
+.entry .no{font-size:15px;color:var(--soft);margin-bottom:14px}
+.body{display:grid;grid-template-columns:1fr minmax(0,640px) 1fr;gap:40px;max-width:1300px;margin:0 auto}
+.facts{font-size:14px;line-height:1.5;color:var(--soft);align-self:start;position:sticky;top:90px}
+.facts dt{color:var(--ink)}
+.facts dd{margin:0 0 12px}
+.text p{margin:0 0 1.1em}
+.text h2{font-family:var(--title);font-weight:400;font-size:30px;margin:1.8em 0 .5em}
+.text blockquote{margin:1.4em 0;font-style:italic;font-size:21px;line-height:1.5}
+figure{margin:2em 0}
+figure .plate{aspect-ratio:4/3;background:linear-gradient(180deg,#e3e8ec 0%,var(--blue) 70%,var(--blue-deep) 100%)}
+figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.todo{color:#9aa3ad}
+
+.pager{max-width:640px;margin:90px auto 0;padding:18px 0 60px;border-top:1px solid var(--rule);
+  display:flex;justify-content:space-between;font-size:15px;color:var(--soft)}
+.pager a:hover{color:var(--ink)}
+
+/* about */
+.about{min-height:100svh;display:grid;place-items:center;padding:120px 22px;
+  background:linear-gradient(180deg,var(--paper) 45%, #c9d4dd 80%, var(--blue) 100%)}
+.about p{max-width:560px;font-size:21px;line-height:1.55;margin:0;text-align:center}
+
+@media (max-width:820px){
+  body{font-size:17px}
+  .bar{padding:12px 16px;font-size:14px}
+  .bar .left,.bar .right{gap:16px}
+  .bar .name{font-size:13px}
+  .entries{grid-template-columns:repeat(2,1fr);gap:16px}
+  .entries .t{font-size:20px}
+  .body{grid-template-columns:1fr;gap:0}
+  .facts{position:static;order:2;margin-top:40px;border-top:1px solid var(--rule);padding-top:18px}
+  .body > .spacer{display:none}
+  .entry{padding:90px 16px 0}
+  .hero{padding:80px 16px}
+  .journal{padding:70px 16px 100px}
+}
+@media (max-width:480px){
+  .bar .name{display:none}
+  .entries{grid-template-columns:1fr}
+}
+
+.about::after{-webkit-mask-image:linear-gradient(transparent 45%,#000 100%);mask-image:linear-gradient(transparent 45%,#000 100%)}
