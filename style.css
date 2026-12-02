@@ -34,7 +34,7 @@ img{max-width:100%;display:block}
 .bar .name{grid-column:2}
 .bar .name{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-weight:700;text-transform:uppercase;font-size:15px;letter-spacing:-.005em;transition:opacity .4s}
 .bar a:hover,.bar a[aria-current]{font-style:italic}
-.home .bar{background:none}
+.home .bar{background:var(--paper)}
 .home .bar .name{opacity:0}
 .home.scrolled .bar{background:var(--paper)}
 .home.scrolled .bar .name{opacity:1}
