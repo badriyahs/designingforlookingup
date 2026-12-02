@@ -147,3 +147,9 @@ figcaption{font-size:13px;color:var(--soft);margin-top:8px}
 .pager .arrow{width:38px;height:12px;flex:none}
 .pager a:hover span{font-style:italic}
 @media (max-width:600px){ .pager .prev span,.pager .next span{display:none} }
+
+/* parts (1 Intro, 2 Chapter 1 …) and their numbered entries in the Journal list */
+.drop .part,.entry-list .part{display:flex;gap:12px;padding:5px 0;color:var(--ink)}
+.drop .part:not(:first-child),.entry-list .part:not(:first-child){margin-top:10px}
+.drop .n,.entry-list .n{min-width:24px}
+.drop .sub,.entry-list .sub{padding-left:14px}
